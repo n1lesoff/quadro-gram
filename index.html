@@ -7,7 +7,7 @@
 // Часть после # остаётся в браузере: ни GitHub, ни кто-то ещё её не получает.
 const m = /^#(add|join)\/([\w-]{20,3000})$/.exec(location.hash);
 if (m) {
-  const $ = (i) => document.getElementById(i), url = `quadro://${m[1]}/${m[2]}`;
+  const $ = (i) => document.getElementById(i), url = `quadrogram://${m[1]}/${m[2]}`;
   $('h').textContent = m[1] === 'add' ? 'Тебя зовут в друзья' : 'Тебя зовут в пространство';
   $('p').textContent = 'Нажми кнопку, и приглашение откроется в программе.';
   $('go').href = url; $('go').hidden = $('s').hidden = false; addEventListener('load', () => setTimeout(() => { location.href = url; }, 300));
